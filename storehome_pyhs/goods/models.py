@@ -12,6 +12,9 @@ class Categories(models.Model):
         verbose_name: str = "Категорию"
         verbose_name_plural: str = "Категории"
 
+    def __str__(self):
+        return self.name
+
 
 class Products(models.Model):
     name = models.CharField(max_length=50, unique=True, verbose_name="Название")
@@ -23,10 +26,10 @@ class Products(models.Model):
         upload_to="goods_img", null=True, blank=True, verbose_name="Изображение"
     )
     price = models.DecimalField(
-        default=0.00, max_digits=3, decimal_places=2, verbose_name="Цена"
+        default=0.00, max_digits=7, decimal_places=1, verbose_name="Цена"
     )
     discount = models.DecimalField(
-        default=0.00, max_digits=3, decimal_places=2, verbose_name="Скидка в %"
+        default=0.00, max_digits=7, decimal_places=1, verbose_name="Скидка в %"
     )
     quantity = models.PositiveBigIntegerField(default=0, verbose_name="Количество")
     category = models.ForeignKey(
@@ -37,3 +40,6 @@ class Products(models.Model):
         db_table: str = "product"
         verbose_name: str = "Продукт"
         verbose_name_plural: str = "Продукты"
+
+    def __str__(self):
+        return f"{self.name} Количество - {self.quantity}"
