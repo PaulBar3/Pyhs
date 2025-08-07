@@ -13,5 +13,9 @@ def catalog(request) -> HttpResponse:
     return render(request, "goods/catalog.html", context)
 
 
-def product(request) -> HttpResponse:
-    return render(request, "goods/product.html")
+def product(request, product_id) -> HttpResponse:
+    product = Products.objects.get(id=product_id)
+
+    context = {"product": product}
+
+    return render(request, "goods/product.html", context=context)
