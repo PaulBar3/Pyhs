@@ -2,8 +2,8 @@ from django.http import HttpResponse
 from django.shortcuts import render
 from goods.models import Products
 
-def catalog(request) -> HttpResponse:
 
+def catalog(request) -> HttpResponse:
     goods = Products.objects.all()
 
     context: dict[str, str] = {
